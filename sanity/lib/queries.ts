@@ -42,14 +42,14 @@ export const blogListQuery = groq`*[_type=="blogPost" && defined(publishedAt)]
 /** Category names with their post counts, for the journal sidebar. */
 export const blogCategoriesQuery = groq`*[_type=="blogPost" && defined(category)]{"category": category->title}`
 
-export const blogSlugsQuery = groq`*[_type=="blogPost" && defined(slug.current)]{"slug": slug.current}`
+export const blogSlugsQuery = groq`*[_type=="blogPost" && defined(slug.current) && defined(publishedAt)]{"slug": slug.current}`
 
 /**
  * Titles and slugs only, for the human sitemap. blogListQuery would do, but it
  * carries the plain text of every article — several megabytes to render a list
  * of links.
  */
-export const blogIndexQuery = groq`*[_type=="blogPost" && defined(slug.current)]
+export const blogIndexQuery = groq`*[_type=="blogPost" && defined(slug.current) && defined(publishedAt)]
   | order(title asc){
     _id, title, "slug": slug.current, "category": category->title, excerpt
   }`

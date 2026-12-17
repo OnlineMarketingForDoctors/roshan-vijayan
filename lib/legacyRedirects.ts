@@ -27,7 +27,7 @@ export type LegacyRedirect = {source: string; destination: string; statusCode: 3
 /**
  * Journal posts. The old site served all of these at the root — /tummy-tuck-
  * scars-healing-placement-and-minimization/ — and they now sit under /blog/.
- * The slugs themselves are unchanged, so the rule is the same for all 141.
+ * The slugs themselves are unchanged, so the rule is the same for all 140.
  */
 const BLOG_SLUGS = [
   'abdominoplasty-after-weight-loss-what-to-expect',
@@ -162,7 +162,6 @@ const BLOG_SLUGS = [
   'traumatic-scar-revision-improving-injury-related-scars',
   'tummy-tuck-after-c-section-timing-and-considerations',
   'tummy-tuck-and-hernia-repair-simultaneous-treatment',
-  'tummy-tuck-cost-uk-pricing-and-financing-options',
   'tummy-tuck-for-core-strength-benefits',
   'tummy-tuck-recovery-essential-dos-and-donts',
   'tummy-tuck-scars-healing-placement-and-minimization',
@@ -204,6 +203,8 @@ const RETIRED: [string, string][] = [
   ['/blog/preparing-for-your-cosmetic-surgery/',                                                     '/blog/preparing-for-body-contouring-surgery-complete-checklist/'],
   ['/blog/radiant-results-how-to-get-the-most-from-your-breast-shape-before-and-after-weight-loss/', '/blog/breast-lift-surgery-restoring-youthful-breast-shape/'],
   ['/blog/scar-management-after-plastic-surgery/',                                                   '/procedures/skin/scar-revision-and-correction/'],
+  ['/blog/tummy-tuck-cost-uk-pricing-and-financing-options/',                                       '/blog/tummy-tuck-cost-uk/'],
+  ['/tummy-tuck-cost-uk-pricing-and-financing-options/',                                            '/blog/tummy-tuck-cost-uk/'],
   ['/blog/understanding-surgical-scars/',                                                            '/blog/when-to-consider-scar-revision-surgery/'],
   ['/breast-reduction-recovery-timeline/',                                                           '/blog/breast-reduction-recovery-timeline-what-to-expect-week-by-week/'],
   ['/information/consultation-process/',                                                             '/contact/'],
