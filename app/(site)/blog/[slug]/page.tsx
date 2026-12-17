@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import Breadcrumbs from '@/components/Breadcrumbs'
-import {articleLd} from '@/lib/schema'
+import {articleLd, faqLd, jsonLd, medicalWebPageLd, physicianLd} from '@/lib/schema'
+import {faqsFromBody} from '@/lib/blogFaqs'
 import {pageMetadata} from '@/lib/meta'
 import type {Metadata} from 'next'
 import {absoluteUrl} from '@/lib/site'
@@ -12,6 +13,7 @@ import {
   blogSlugsQuery,
   blogCategoriesQuery,
   relatedPostsQuery,
+  siteSettingsQuery,
 } from '@/sanity/lib/queries'
 import {urlFor} from '@/sanity/lib/image'
 import PortableTextBody from '@/components/PortableTextBody'
@@ -73,13 +75,14 @@ export default async function BlogPostPage({params}: Params) {
   const p = await sanityFetchRequired<any>(blogPostQuery, {slug})
   if (!p) notFound()
 
-  const [cats, related] = await Promise.all([
+  const [cats, related, settings] = await Promise.all([
     sanityFetch<{category?: string}[]>(blogCategoriesQuery, {}, []),
     sanityFetch<{sameCategory: SidebarPost[]; recent: SidebarPost[]}>(
       relatedPostsQuery,
       {slug, category: p.category ?? null},
       {sameCategory: [], recent: []},
     ),
+    sanityFetch<any>(siteSettingsQuery, {}, null),
   ])
 
   const counts = new Map<string, number>()
@@ -97,6 +100,8 @@ export default async function BlogPostPage({params}: Params) {
   const heroSrc = p.coverImage
     ? urlFor(p.coverImage).width(2000).quality(80).url()
     : fallbackFor(slug)
+  // the repository fallbacks are site-relative, and schema wants a full URL
+  const heroImage = heroSrc.startsWith('http') ? heroSrc : absoluteUrl(heroSrc)
 
   return (
     <>
@@ -146,15 +151,25 @@ export default async function BlogPostPage({params}: Params) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
+          __html: jsonLd(
+            medicalWebPageLd({
+              path: `/blog/${slug}/`,
+              name: p.title,
+              description: p.excerpt || undefined,
+              image: heroImage,
+              lastReviewed: p.publishedAt || undefined,
+            }),
             articleLd({
               path: `/blog/${slug}/`,
               title: p.title,
               description: p.excerpt || undefined,
-              image: heroSrc.startsWith('http') ? heroSrc : absoluteUrl(heroSrc),
+              image: heroImage,
               published: p.publishedAt || undefined,
               section: p.category || undefined,
             }),
+            physicianLd(settings),
+            // only where the post really carries a question and answer section
+            faqLd(faqsFromBody(p.body)),
           ),
         }}
       />

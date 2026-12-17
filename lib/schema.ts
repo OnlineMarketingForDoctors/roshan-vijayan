@@ -100,6 +100,69 @@ export function webPageLd({
   }
 }
 
+const SURGEON_ID = `${SITE_URL}/about/#surgeon`
+
+/**
+ * Mr Vijayan himself, as the person who writes and reviews the journal.
+ *
+ * Separate from the practice: the LocalBusiness is where the surgery happens,
+ * this is the clinician whose name sits on the article. Everything here is
+ * already stated on the About page, so the markup only repeats what a reader
+ * can see.
+ */
+export function physicianLd(settings: Settings) {
+  const name = settings?.surgeonName || 'Mr Roshan Vijayan'
+  const credentials = settings?.credentials
+  const gmc = settings?.gmcNumber
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Physician',
+    '@id': SURGEON_ID,
+    name,
+    url: absoluteUrl('/about/'),
+    medicalSpecialty: 'PlasticSurgery',
+    jobTitle: 'Consultant Plastic Surgeon',
+    worksFor: {'@id': ORG_ID},
+    ...(credentials ? {hasCredential: credentials} : {}),
+    ...(gmc ? {identifier: {'@type': 'PropertyValue', name: 'GMC number', value: gmc}} : {}),
+  }
+}
+
+/**
+ * A page whose subject is medical, which the journal posts are.
+ *
+ * `lastReviewed` and `reviewedBy` are the parts search engines actually read
+ * off health content, so they are only emitted where the post really carries a
+ * date and a named reviewer rather than being asserted by default.
+ */
+export function medicalWebPageLd({
+  path,
+  name,
+  description,
+  image,
+  lastReviewed,
+}: {
+  path: string
+  name: string
+  description?: string
+  image?: string
+  lastReviewed?: string
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalWebPage',
+    '@id': `${absoluteUrl(path)}#page`,
+    url: absoluteUrl(path),
+    name,
+    ...(description ? {description} : {}),
+    ...(image ? {image: [image]} : {}),
+    ...(lastReviewed ? {lastReviewed} : {}),
+    reviewedBy: {'@id': SURGEON_ID},
+    isPartOf: {'@id': SITE_ID},
+    publisher: {'@id': ORG_ID},
+  }
+}
+
 /** A journal post. */
 export function articleLd({
   path,
@@ -118,7 +181,9 @@ export function articleLd({
 }) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    // BlogPosting rather than Article: every caller is a post in the journal,
+    // and the narrower type is the one a search engine matches a blog against.
+    '@type': 'BlogPosting',
     '@id': `${absoluteUrl(path)}#article`,
     mainEntityOfPage: absoluteUrl(path),
     headline: title,
@@ -126,7 +191,7 @@ export function articleLd({
     ...(image ? {image: [image]} : {}),
     ...(published ? {datePublished: published} : {}),
     ...(section ? {articleSection: section} : {}),
-    author: {'@type': 'Person', name: 'Mr Roshan Vijayan'},
+    author: {'@id': SURGEON_ID},
     publisher: {'@id': ORG_ID},
     isPartOf: {'@id': SITE_ID},
   }
