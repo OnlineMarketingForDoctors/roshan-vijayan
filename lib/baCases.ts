@@ -83,6 +83,20 @@ export const BA_PROCEDURES: BAProcedure[] = [
     ],
   },
   {
+    slug: 'breast-lift',
+    title: 'Breast Lift',
+    area: 'Breast',
+    procedureSlugs: [],
+    patients: [
+      {
+        caption: 'Bilateral mastopexy without implants \u00b7 Six weeks after surgery',
+        beforeUrl: img('breast-lift-1', 'before'),
+        afterUrl: img('breast-lift-1', 'after'),
+        afterLabel: '6 weeks after',
+      },
+    ],
+  },
+  {
     slug: 'arm-lift',
     title: 'Arm Lift',
     area: 'Body',
