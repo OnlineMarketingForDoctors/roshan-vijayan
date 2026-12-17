@@ -63,6 +63,10 @@ export default defineType({
             {name: 'caption', title: 'Caption', type: 'string', description: 'Shown under the image.'},
           ],
         },
+        // Already drawn by the body renderer, and offered on condition and
+        // procedure pages, so a post carrying a week-by-week timetable stays
+        // editable instead of reading as an unknown block.
+        {type: 'proseTable'},
         {type: 'htmlEmbed'},
       ],
     }),
