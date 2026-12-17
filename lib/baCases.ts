@@ -299,6 +299,19 @@ export const BA_PROCEDURES: BAProcedure[] = [
         beforeUrl: img('gynaecomastia-reduction-2', 'before'),
         afterUrl: img('gynaecomastia-reduction-2', 'after'),
       },
+      {
+        caption: 'Gynaecomastia Reduction \u00b7 Patient two',
+        beforeUrl: img('gynaecomastia-reduction-3', 'before'),
+        afterUrl: img('gynaecomastia-reduction-3', 'after'),
+        afterLabel: '4 months after',
+      },
+      {
+        // the same man as the frame above, turned to show the treated side
+        caption: 'Gynaecomastia Reduction \u00b7 Patient two \u00b7 Oblique',
+        beforeUrl: img('gynaecomastia-reduction-4', 'before'),
+        afterUrl: img('gynaecomastia-reduction-4', 'after'),
+        afterLabel: '4 months after',
+      },
     ],
   },
   {
